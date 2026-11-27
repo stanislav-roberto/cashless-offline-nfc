@@ -1,6 +1,6 @@
 # Requirements — Cashless Offline NFC
 
-*Draft v0.2 · Base for the SRS (December). Requirements describe **what** the system does, not **how**.*
+*Draft v0.3 · Base for the SRS (December). Requirements describe **what** the system does, not **how**.*
 
 ## 1. Actors and user roles
 
@@ -95,8 +95,29 @@ Other stakeholders (not direct users): municipality & safety officers, wristband
 | Reliable writes | NFR-03 | US-02 | T-07: remove wristband mid-write (×20) → valid balance |
 | Fast queues | NFR-02 | US-02 | T-08: 50 timed payments, ≥ 95% within 2 s |
 | Accounting | FR-07, FR-10 | — | T-09: 10 transactions → 10 log rows → CSV export |
+| Easy for volunteers | NFR-06 | US-02 | T-10: 5 new users pay within 15 s after 2 min of explanation |
 
-## 8. Elicitation — interview with a festival organizer
+## 8. Implementation status (app v1.0, 27 Nov 2026)
+
+| Requirement | Implemented | Verified by unit test | Verified on phone |
+|---|---|---|---|
+| FR-01 … FR-06 | ✅ | ✅ | ☐ |
+| FR-07 Local log | ✅ | ✅ T-09 | ☐ |
+| FR-08 Organizer PIN | ✅ | ✅ | ☐ |
+| FR-09 Max balance € 150 | ✅ | ✅ | ☐ |
+| FR-10 CSV export | ✅ | ✅ T-09 | ☐ |
+| FR-11 Cancel last payment | ✅ (pending Q2 confirmation) | ✅ | ☐ |
+| FR-12 Product list | ✅ | ✅ | ☐ |
+| FR-13 Refund | ✅ (pending Q1 confirmation) | ✅ | ☐ |
+| NFR-01 Offline | ✅ (no Internet permission) | — | ☐ T-01 |
+| NFR-02 ≤ 2 s | — | — | ☐ T-08 |
+| NFR-03 Interrupted writes | ✅ | ✅ T-07 | ☐ |
+| NFR-04 Tampering | ✅ | ✅ T-06 | ☐ |
+| NFR-05 No personal data | ✅ | — (code review) | — |
+| NFR-06 Usability | — | — | ☐ T-10 |
+| NFR-07 Android 10+ | ✅ (minSdk 29) | — | ☐ |
+
+## 9. Elicitation — interview with a festival organizer
 
 Open, non-leading questions (do **not** ask "Would you like an NFC app?").
 
@@ -113,7 +134,7 @@ Follow-up questions:
 
 **Interview output:** notes + at least 3 new or revised requirements with the stakeholder as source.
 
-## 9. Open questions
+## 10. Open questions
 
 - Q1: Refund of remaining credit at the exit? (affects FR-13)
 - Q2: Can a payment be cancelled? Who authorizes it? (affects FR-11)

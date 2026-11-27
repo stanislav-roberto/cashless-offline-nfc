@@ -7,14 +7,14 @@ import java.security.NoSuchAlgorithmException;
 /**
  * Secret key shared by all staff devices of one event.
  *
- * PROTOTYPE ONLY: the key is derived from a passphrase written in the code.
- * Anyone who reads the source code (which is public on GitHub) could create valid wristbands.
- * In a real event the organizer would type a secret passphrase on each device
- * in the Settings screen (work package 4.5), and it would never be in the repository.
+ * The key is derived from the event passphrase typed by the organizer in Settings.
+ * The DEMO passphrase below is used until the organizer changes it.
+ * The demo passphrase is public (the code is on GitHub): anyone could create valid wristbands
+ * with it, so for a real event the organizer MUST type a new secret passphrase on every device.
  */
 public final class EventKey {
 
-    private static final String DEMO_PASSPHRASE = "cashless-offline-nfc-demo-event";
+    public static final String DEMO_PASSPHRASE = "cashless-offline-nfc-demo-event";
 
     private EventKey() {
     }

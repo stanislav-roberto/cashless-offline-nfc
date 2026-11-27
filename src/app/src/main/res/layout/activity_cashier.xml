@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <include layout="@layout/status_block" />
+
+        <EditText
+            android:id="@+id/amount_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:hint="@string/amount_hint"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:textSize="28sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/button_5" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 5" />
+            <Button android:id="@+id/button_10" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 10" />
+            <Button android:id="@+id/button_20" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 20" />
+            <Button android:id="@+id/button_50" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 50" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/button_top_up"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/button_top_up"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/button_activate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/button_activate" />
+
+        <Button
+            android:id="@+id/button_refund"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/button_refund" />
+
+        <Button
+            android:id="@+id/button_check"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/button_check" />
+
+        <include layout="@layout/footer_bar" />
+    </LinearLayout>
+</ScrollView>

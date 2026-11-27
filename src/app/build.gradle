@@ -10,8 +10,8 @@ android {
         applicationId 'com.cashlessoffline'
         minSdk 29          // Android 10 (NFR-07); the Samsung A20 has Android 11
         targetSdk 35
-        versionCode 1
-        versionName '0.1-spike'
+        versionCode 2
+        versionName '1.0'
     }
 
     compileOptions {

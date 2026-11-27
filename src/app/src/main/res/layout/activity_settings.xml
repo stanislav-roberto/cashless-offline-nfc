@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/settings_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/device_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/settings_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#C62828"
+            android:padding="8dp"
+            android:textColor="#FFFFFF"
+            android:visibility="gone" />
+
+        <!-- PIN -->
+        <TextView style="@style/SettingsLabel" android:text="@string/pin_section" />
+        <EditText
+            android:id="@+id/pin_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/pin_new"
+            android:importantForAutofill="no"
+            android:inputType="numberPassword" />
+        <EditText
+            android:id="@+id/pin_confirm_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/pin_confirm"
+            android:importantForAutofill="no"
+            android:inputType="numberPassword" />
+        <TextView style="@style/SettingsHint" android:text="@string/pin_change_hint" />
+
+        <!-- Mode -->
+        <TextView style="@style/SettingsLabel" android:text="@string/mode_label" />
+        <RadioGroup
+            android:id="@+id/mode_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton android:id="@+id/radio_cashier" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/mode_cashier_long" />
+            <RadioButton android:id="@+id/radio_stand" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/mode_stand_long" />
+            <RadioButton android:id="@+id/radio_kiosk" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/mode_kiosk_long" />
+        </RadioGroup>
+
+        <!-- Event passphrase -->
+        <TextView style="@style/SettingsLabel" android:text="@string/passphrase_label" />
+        <EditText
+            android:id="@+id/passphrase_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+        <TextView
+            android:id="@+id/passphrase_demo_warning"
+            style="@style/SettingsHint"
+            android:text="@string/passphrase_demo"
+            android:textColor="#EF6C00" />
+        <TextView style="@style/SettingsHint" android:text="@string/passphrase_warning" />
+
+        <!-- Products -->
+        <TextView style="@style/SettingsLabel" android:text="@string/products_label" />
+        <EditText
+            android:id="@+id/products_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:minLines="4" />
+        <TextView style="@style/SettingsHint" android:text="@string/products_hint" />
+
+        <Button
+            android:id="@+id/button_save"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="20dp"
+            android:text="@string/button_save" />
+
+        <Button
+            android:id="@+id/button_log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/button_log" />
+    </LinearLayout>
+</ScrollView>

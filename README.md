@@ -31,8 +31,9 @@ cashless-offline-nfc/
 │   ├── risks.md            ← risk register
 │   ├── planning.md         ← WBS, RACI, activities, Gantt, budget, communication plan
 │   ├── gantt.png           ← Gantt chart image (draft)
-│   └── pitch.md            ← 45-second pitch script
-├── src/                    ← Android app (Java)
+│   ├── pitch.md            ← 45-second pitch script
+│   └── user-guide.md       ← guide for organizers and volunteers
+├── src/                    ← Android app (Java): open this folder in Android Studio, see src/README.md
 └── tests/                  ← test cases and test reports
 ```
 
@@ -50,5 +51,5 @@ cashless-offline-nfc/
 | Initiation (idea, charter, feasibility) | 🟡 In progress — December |
 | Requirements (SRS) | ⚪ Planned — December |
 | Planning (WBS, Gantt) | 🟡 Draft v0.2 |
-| Design & build | 🟡 NFC core v0.1 done (26 unit tests pass) — screens in January |
-| Test & delivery | ⚪ Planned — end of January |
+| Design & build | ✅ App v1.0: Cashier, Stand, Kiosk, Settings with PIN, transaction log (45 unit tests pass) |
+| Test & delivery | 🟡 Unit tests done · tests on the phone with wristbands to do · user guide written |

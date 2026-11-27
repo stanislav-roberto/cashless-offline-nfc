@@ -2,9 +2,11 @@ package com.cashlessoffline.core;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.function.LongSupplier;
 
 /**
- * All the operations on a wristband: activate, top up, pay, read balance.
+ * All the operations on a wristband: activate, top up, pay, cancel last payment,
+ * refund, read balance.
  *
  * <h2>Two slots (A/B)</h2>
  * The wristband holds two copies of the record: slot A (pages 4-8) and slot B (pages 9-13).
@@ -17,7 +19,7 @@ import java.util.Arrays;
  * If the write is interrupted we do not know whether it was completed.
  * The service remembers the interrupted operation; when the same wristband is tapped again
  * for the same operation, it first checks whether the new record is already there and,
- * if so, confirms it instead of charging twice.
+ * if so, confirms it instead of applying it twice.
  *
  * This class has no Android code, so it is tested with JUnit on the PC.
  */
@@ -32,8 +34,10 @@ public final class WristbandService {
     public static final int MAX_TOP_UP_CENTS = 10_000;
     /** FR-09: the balance can never exceed 150 euro. */
     public static final int MAX_BALANCE_CENTS = 15_000;
+    /** FR-11: the last payment can be cancelled within 2 minutes. */
+    public static final long CANCEL_WINDOW_MILLIS = 2 * 60 * 1000;
 
-    public enum Operation { READ, ACTIVATE, TOP_UP, PAY }
+    public enum Operation { READ, ACTIVATE, TOP_UP, PAY, CANCEL_PAYMENT, REFUND }
 
     public enum Status {
         /** Operation completed and verified. */
@@ -48,20 +52,25 @@ public final class WristbandService {
         AMOUNT_NOT_ALLOWED,
         /** FR-09: the top-up would exceed the maximum balance. */
         BALANCE_LIMIT,
+        /** FR-11: no payment of this wristband can be cancelled (other wristband, too late, or changed since). */
+        NOTHING_TO_CANCEL,
+        /** FR-13: the balance is already zero. */
+        NOTHING_TO_REFUND,
         /** The wristband moved away before reading: nothing was written. Tap again. */
         READ_ERROR,
         /** The wristband moved away during the write: tap again, the app will complete or confirm it. */
         WRITE_INTERRUPTED
     }
 
-    /** Outcome of an operation, shown to the user. */
+    /** Outcome of an operation, shown to the user and written in the log. */
     public static final class Result {
         public final Status status;
         public final Operation operation;
         /** Balance after the operation, or the current balance if refused. -1 if unknown. */
         public final int balanceCents;
+        /** Amount of the operation (for REFUND: the credit given back). */
         public final int amountCents;
-        /** True when OK comes from confirming an interrupted write (no second charge). */
+        /** True when OK comes from confirming an interrupted write (not applied twice). */
         public final boolean recovered;
 
         Result(Status status, Operation operation, int balanceCents, int amountCents, boolean recovered) {
@@ -74,6 +83,11 @@ public final class WristbandService {
 
         public boolean isOk() {
             return status == Status.OK;
+        }
+
+        /** True if the operation changed the balance (it must be written in the log). */
+        public boolean changedBalance() {
+            return isOk() && operation != Operation.READ;
         }
 
         @Override
@@ -106,13 +120,40 @@ public final class WristbandService {
         }
     }
 
+    /** The last payment made on this device (for FR-11). */
+    private static final class LastPayment {
+        final byte[] uid;
+        final int amountCents;
+        final int counterAfter;
+        final long timeMillis;
+
+        LastPayment(byte[] uid, int amountCents, int counterAfter, long timeMillis) {
+            this.uid = uid.clone();
+            this.amountCents = amountCents;
+            this.counterAfter = counterAfter;
+            this.timeMillis = timeMillis;
+        }
+    }
+
     private final RecordCodec codec;
     private final int deviceId;
+    private final LongSupplier clock;
     private Pending pending;
+    private LastPayment lastPayment;
 
     public WristbandService(RecordCodec codec, int deviceId) {
+        this(codec, deviceId, System::currentTimeMillis);
+    }
+
+    /** Constructor for the tests: the clock can be simulated. */
+    public WristbandService(RecordCodec codec, int deviceId, LongSupplier clock) {
         this.codec = codec;
         this.deviceId = deviceId;
+        this.clock = clock;
+    }
+
+    public int deviceId() {
+        return deviceId;
     }
 
     // ------------------------------------------------------------------ public operations
@@ -125,7 +166,9 @@ public final class WristbandService {
         } catch (IOException e) {
             return result(Status.READ_ERROR, Operation.READ, -1, 0);
         }
-        clearPendingFor(tag.uid());
+        if (pending != null && Arrays.equals(pending.uid, tag.uid())) {
+            pending = null;
+        }
         if (state.current == null) {
             return result(Status.INVALID_WRISTBAND, Operation.READ, -1, 0);
         }
@@ -203,9 +246,74 @@ public final class WristbandService {
                 Operation.PAY, amountCents);
     }
 
+    /**
+     * FR-11: gives back the last payment made on THIS device, if the same wristband is tapped
+     * within 2 minutes and nothing else was written on it in the meantime.
+     */
+    public synchronized Result cancelLastPayment(TagMemory tag) {
+        LastPayment last = lastPayment;
+        int amount = last == null ? 0 : last.amountCents;
+        State state;
+        try {
+            state = readState(tag);
+        } catch (IOException e) {
+            return result(Status.READ_ERROR, Operation.CANCEL_PAYMENT, -1, amount);
+        }
+        Result recovered = recoverPending(tag.uid(), state, Operation.CANCEL_PAYMENT, amount);
+        if (recovered != null) {
+            return recovered;
+        }
+        if (state.current == null) {
+            return result(Status.INVALID_WRISTBAND, Operation.CANCEL_PAYMENT, -1, amount);
+        }
+        int balance = state.current.balanceCents;
+        boolean cancellable = last != null
+                && Arrays.equals(last.uid, tag.uid())
+                && clock.getAsLong() - last.timeMillis <= CANCEL_WINDOW_MILLIS
+                && state.current.counter == last.counterAfter;
+        if (!cancellable) {
+            return result(Status.NOTHING_TO_CANCEL, Operation.CANCEL_PAYMENT, balance, 0);
+        }
+        return commit(tag, state, state.current.next(balance + amount, deviceId),
+                Operation.CANCEL_PAYMENT, amount);
+    }
+
+    /** FR-13: gives back all the remaining credit (balance becomes 0). */
+    public synchronized Result refundAll(TagMemory tag) {
+        State state;
+        try {
+            state = readState(tag);
+        } catch (IOException e) {
+            return result(Status.READ_ERROR, Operation.REFUND, -1, 0);
+        }
+        Result recovered = recoverPending(tag.uid(), state, Operation.REFUND, -1);
+        if (recovered != null) {
+            return recovered;
+        }
+        if (state.current == null) {
+            return result(Status.INVALID_WRISTBAND, Operation.REFUND, -1, 0);
+        }
+        int balance = state.current.balanceCents;
+        if (balance == 0) {
+            return result(Status.NOTHING_TO_REFUND, Operation.REFUND, 0, 0);
+        }
+        return commit(tag, state, state.current.next(0, deviceId), Operation.REFUND, balance);
+    }
+
     /** True if an interrupted write is waiting to be confirmed. */
     public synchronized boolean hasPendingWrite() {
         return pending != null;
+    }
+
+    /** True if a payment made on this device can still be cancelled (for the UI). */
+    public synchronized boolean canCancelLastPayment() {
+        return lastPayment != null
+                && clock.getAsLong() - lastPayment.timeMillis <= CANCEL_WINDOW_MILLIS;
+    }
+
+    /** Amount of the last payment that can be cancelled, or 0. */
+    public synchronized int lastPaymentAmount() {
+        return canCancelLastPayment() ? lastPayment.amountCents : 0;
     }
 
     // ------------------------------------------------------------------ internals
@@ -257,7 +365,7 @@ public final class WristbandService {
                     && after.current.counter == next.counter
                     && after.current.balanceCents == next.balanceCents) {
                 pending = null;
-                return result(Status.OK, operation, next.balanceCents, amountCents);
+                return succeeded(uid, operation, amountCents, next.counter, next.balanceCents, false);
             }
         } catch (IOException e) {
             // fall through: we do not know if the write was completed
@@ -268,6 +376,7 @@ public final class WristbandService {
     /**
      * If this wristband had an interrupted write, checks whether it was actually completed.
      *
+     * @param amountCents amount of the requested operation; -1 means "any amount" (refund)
      * @return OK (recovered) if the same operation was already applied; otherwise null
      *         and the requested operation continues normally
      */
@@ -280,16 +389,24 @@ public final class WristbandService {
         boolean applied = state.current != null
                 && state.current.counter == p.expectedCounter
                 && state.current.balanceCents == p.expectedBalance;
-        if (applied && p.operation == operation && p.amountCents == amountCents) {
-            return new Result(Status.OK, operation, p.expectedBalance, amountCents, true);
+        boolean sameRequest = p.operation == operation
+                && (amountCents < 0 || p.amountCents == amountCents);
+        if (applied && sameRequest) {
+            return succeeded(uid, operation, p.amountCents, p.expectedCounter, p.expectedBalance, true);
         }
         return null;
     }
 
-    private void clearPendingFor(byte[] uid) {
-        if (pending != null && Arrays.equals(pending.uid, uid)) {
-            pending = null;
+    /** Bookkeeping after every successful write. */
+    private Result succeeded(byte[] uid, Operation operation, int amount, int counter,
+                             int balance, boolean recovered) {
+        if (operation == Operation.PAY) {
+            lastPayment = new LastPayment(uid, amount, counter, clock.getAsLong());
+        } else if (lastPayment != null && Arrays.equals(lastPayment.uid, uid)) {
+            // a cancel, top-up or refund on the same wristband closes the cancel window
+            lastPayment = null;
         }
+        return new Result(Status.OK, operation, balance, amount, recovered);
     }
 
     private static Result result(Status status, Operation operation, int balance, int amount) {

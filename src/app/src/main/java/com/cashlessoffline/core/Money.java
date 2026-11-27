@@ -28,6 +28,15 @@ public final class Money {
      *                                  with at most 2 decimals
      */
     public static int parse(String text) {
+        int cents = parseAllowZero(text);
+        if (cents == 0) {
+            throw new IllegalArgumentException("Amount must be positive: " + text);
+        }
+        return cents;
+    }
+
+    /** Like {@link #parse(String)} but also accepts 0 (used when reading the log). */
+    public static int parseAllowZero(String text) {
         if (text == null || text.trim().isEmpty()) {
             throw new IllegalArgumentException("Empty amount");
         }
@@ -41,8 +50,8 @@ public final class Money {
         if (value.scale() > 2) {
             throw new IllegalArgumentException("Too many decimals: " + text);
         }
-        if (value.signum() <= 0) {
-            throw new IllegalArgumentException("Amount must be positive: " + text);
+        if (value.signum() < 0) {
+            throw new IllegalArgumentException("Amount must not be negative: " + text);
         }
         try {
             return value.movePointRight(2).intValueExact();

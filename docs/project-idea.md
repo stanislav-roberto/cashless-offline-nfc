@@ -20,7 +20,7 @@
 
 | Evidence | Source | Status |
 |---|---|---|
-| Interview with at least one local festival organizer (questions in `requirements.md` §8) | Organizer of a festival in our valley | ☐ To do |
+| Interview with at least one local festival organizer (questions in `requirements.md` §9) | Organizer of a festival in our valley | ☐ To do |
 | Mobile coverage at the festival site | Operator coverage maps + test with our phones on site | ☐ To do |
 | Average time to serve one order with cash (timed observation, 10 orders) | Observation at a stand, or estimate from the interview | ☐ To do |
 | Existing solutions and why they do not fit small festivals | Web research (online cashless systems need connection or are expensive) | ☐ To do |
