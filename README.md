@@ -50,5 +50,5 @@ cashless-offline-nfc/
 | Initiation (idea, charter, feasibility) | 🟡 In progress — December |
 | Requirements (SRS) | ⚪ Planned — December |
 | Planning (WBS, Gantt) | 🟡 Draft v0.2 |
-| Design & build | ⚪ Planned — December/January |
+| Design & build | 🟡 NFC core v0.1 done (26 unit tests pass) — screens in January |
 | Test & delivery | ⚪ Planned — end of January |

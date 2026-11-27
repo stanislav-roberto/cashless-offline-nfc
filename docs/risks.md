@@ -7,9 +7,9 @@
 | ID | Risk (uncertain event) | Probability | Impact | Rating | Response / mitigation | Owner |
 |---|---|---|---|---|---|---|
 | R-01 | The Samsung A20 cannot read/write the chosen chip | Medium | High | **HIGH** | Use NTAG215 (not MIFARE Classic); confirm NFC in settings and test with NXP TagInfo in week 1, before coding | Roberto |
-| R-02 | A guest edits the balance with a generic NFC app | High | High | **HIGH** | Signature (MAC) with secret event key + chip UID; tag write password; tests T-06 | Roberto |
+| R-02 | A guest edits the balance with a generic NFC app | High | High | **HIGH** | Signature (MAC) with secret event key + chip UID (**implemented**, tests T-06 pass); tag write password (planned); in the prototype the key is in the public code → in a real event the organizer types a secret passphrase | Roberto |
 | R-03 | A guest saves and restores old wristband content to reuse credit | Low | High | **MEDIUM** | Transaction counter + local logs to detect it after the event; documented as residual risk; DESFire in future version | Roberto |
-| R-04 | Wristband removed during a write → corrupted balance | High | High | **HIGH** | Two-slot write + re-read verification; tests T-07 | Roberto |
+| R-04 | Wristband removed during a write → corrupted balance | High | High | **HIGH** | Two-slot write + re-read verification + no double charge on retry (**implemented**, tests T-07 pass) | Roberto |
 | R-05 | Development time is short (end of January) and the deadline is missed | High | High | **HIGH** | MoSCoW: build MUST first; SHOULD only if time remains; Christmas holidays as buffer; weekly planned-vs-actual check | Emanuele |
 | R-06 | One team member is absent for a period (only 2 people) | Medium | High | **HIGH** | Everything on GitHub; each one reviews the other's code; both can build and run the app | Both |
 | R-07 | Skill gap on Android/NFC | Medium | Medium | **MEDIUM** | Roberto builds the NFC core first with a simple API; Emanuele starts from the read-only Kiosk mode; pair programming sessions | Roberto |
