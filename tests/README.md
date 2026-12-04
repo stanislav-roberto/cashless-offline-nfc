@@ -20,7 +20,7 @@ Location: `src/app/src/test/java/com/cashlessoffline/core/`. They run on the PC 
 | — | FR-12 | `productsAreParsedFromLines`, `badLinesAreIgnoredAndListIsLimited` | ✅ Pass |
 | — | FR-13 | `refundGivesBackAllTheCredit`, `refundOfEmptyWristbandIsRefused`, `interruptedRefundIsNotPaidTwice` | ✅ Pass |
 
-Total: **45 tests, 45 passed** (`MoneyTest`, `RecordCodecTest`, `WristbandServiceTest`, `CancelAndRefundTest`, `TransactionLogTest`, `PinAndProductsTest`).
+Total: **45 tests, 45 passed** — also confirmed on the team Mac in Android Studio Rabbit 2 with the real Android SDK (`./gradlew :app:testDebugUnitTest`, 4 Dec 2026, 5.2 s) (`MoneyTest`, `RecordCodecTest`, `WristbandServiceTest`, `CancelAndRefundTest`, `TransactionLogTest`, `PinAndProductsTest`).
 
 Quality check of the tests: when the "no double charge" protection is removed from the code on purpose, `t07_…` fails (balance 5.00 instead of 7.50). So the test really detects the defect.
 

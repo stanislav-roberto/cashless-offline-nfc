@@ -27,7 +27,9 @@ cashless-offline-nfc/
 │   ├── project-idea.md     ← first deliverable (idea, 4W, first requirements)
 │   ├── charter.md          ← one-page project charter
 │   ├── feasibility.md      ← feasibility assessment + GO / REVISE / NO-GO
-│   ├── requirements.md     ← FR / NFR, MoSCoW, user stories, use cases, traceability
+│   ├── SRS.md              ← Software Requirements Specification (official)
+│   ├── requirements.md     ← elicitation, user stories, use cases, traceability, status
+│   ├── WBS.md              ← WBS tree + dictionary + status of every work package
 │   ├── risks.md            ← risk register
 │   ├── planning.md         ← WBS, RACI, activities, Gantt, budget, communication plan
 │   ├── gantt.png           ← Gantt chart image (draft)
@@ -49,7 +51,7 @@ cashless-offline-nfc/
 | Phase | Status |
 |---|---|
 | Initiation (idea, charter, feasibility) | 🟡 In progress — December |
-| Requirements (SRS) | ⚪ Planned — December |
-| Planning (WBS, Gantt) | 🟡 Draft v0.2 |
+| Requirements (SRS) | 🟡 SRS v1.0 written — organizer interview and teacher review to do |
+| Planning (WBS, Gantt) | ✅ WBS v1.0, Gantt v0.2 |
 | Design & build | ✅ App v1.0: Cashier, Stand, Kiosk, Settings with PIN, transaction log (45 unit tests pass) |
 | Test & delivery | 🟡 Unit tests done · tests on the phone with wristbands to do · user guide written |

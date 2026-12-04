@@ -1,6 +1,6 @@
 # Requirements — Cashless Offline NFC
 
-*Draft v0.3 · Base for the SRS (December). Requirements describe **what** the system does, not **how**.*
+*Working document v0.3 · The official specification is **`SRS.md`** (v1.0). This file keeps the elicitation notes, user stories, use case, traceability and implementation status.*
 
 ## 1. Actors and user roles
 
@@ -36,7 +36,7 @@ Other stakeholders (not direct users): municipality & safety officers, wristband
 | ID | Quality | Requirement (quality + metric + target + test conditions) | Priority |
 |---|---|---|---|
 | NFR-01 | Availability | Top-up, payment and balance check shall work with the device in airplane mode in 100% of the acceptance tests. | MUST |
-| NFR-02 | Performance | In a test of 50 payments on the Samsung Galaxy A20, at least 95% shall show the confirmation within 2 seconds of the tap. | MUST |
+| NFR-02 | Performance | In a test of 50 payments on the Samsung Galaxy A12, at least 95% shall show the confirmation within 2 seconds of the tap. | MUST |
 | NFR-03 | Reliability | If the wristband is removed during a write, the wristband shall still hold either the old or the new valid balance in 20 out of 20 interruption tests. | MUST |
 | NFR-04 | Security | A wristband whose balance has been changed with a generic NFC app shall be rejected in 10 out of 10 tampering tests. | MUST |
 | NFR-05 | Privacy | The wristbands and the devices shall store no personal data of guests (no name, phone number or e-mail). | MUST |

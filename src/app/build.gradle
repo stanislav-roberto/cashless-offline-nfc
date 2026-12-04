@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId 'com.cashlessoffline'
-        minSdk 29          // Android 10 (NFR-07); the Samsung A20 has Android 11
+        minSdk 29          // Android 10 (NFR-07); the Samsung A12 has Android 12
         targetSdk 35
         versionCode 2
         versionName '1.0'

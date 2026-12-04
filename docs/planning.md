@@ -4,41 +4,7 @@
 
 ## 1. Work Breakdown Structure (WBS)
 
-Deliverable-oriented, 100% rule: every piece of work in the project is in one of these packages.
-
-```
-CASHLESS OFFLINE NFC
-├── 1.0 PROJECT MANAGEMENT
-│   ├── 1.1 Project idea & charter
-│   ├── 1.2 Feasibility report
-│   ├── 1.3 WBS, RACI, Gantt, budget
-│   ├── 1.4 Risk register (updated weekly)
-│   └── 1.5 Status updates & change requests
-├── 2.0 REQUIREMENTS
-│   ├── 2.1 Organizer interview (elicitation)
-│   ├── 2.2 SRS (FR, NFR, use cases, acceptance criteria)
-│   └── 2.3 SRS validation with stakeholder + peer review
-├── 3.0 DESIGN
-│   ├── 3.1 Wristband data format & security (MAC, two-slot write)
-│   ├── 3.2 UI mockups (Top-up, Pay, Kiosk, Settings)
-│   └── 3.3 Local log structure & CSV format
-├── 4.0 IMPLEMENTATION
-│   ├── 4.1 NFC core module (read, verify, write, re-read)
-│   ├── 4.2 Top-up mode
-│   ├── 4.3 Pay mode
-│   ├── 4.4 Kiosk mode
-│   ├── 4.5 Settings & organizer PIN
-│   └── 4.6 Transaction log & CSV export
-├── 5.0 TESTING
-│   ├── 5.1 Test plan & test cases (T-01 … T-09)
-│   ├── 5.2 Functional tests
-│   ├── 5.3 Offline, performance, tampering & interruption tests
-│   └── 5.4 Usability test with 5 users + simulated festival
-└── 6.0 DELIVERY & CLOSURE
-    ├── 6.1 User guide (1–2 pages)
-    ├── 6.2 Final presentation & live demo
-    └── 6.3 Lessons learned
-```
+The WBS tree, the WBS dictionary (deliverable, done criteria, owner, effort) and the status of every work package are in **`WBS.md`**.
 
 ## 2. RACI matrix
 
@@ -76,7 +42,7 @@ CASHLESS OFFLINE NFC
 
 | ID | Activity | Depends on | Effort | Owner |
 |---|---|---|---|---|
-| A1 | Commit project-idea.md, check NFC on the Samsung A20 with TagInfo, order wristbands | — | 4 h | Both |
+| A1 | Commit project-idea.md, check NFC on the Samsung A12 with TagInfo, order wristbands | — | 4 h | Both |
 | A2 | Interview organizer | A1 | 3 h | Emanuele (+Roberto) |
 | A3 | Charter + feasibility report | A1 | 5 h | Emanuele / Roberto |
 | A4 | Pitch (45 s) rehearsal and delivery | A3 | 2 h | Both |
@@ -119,7 +85,7 @@ gantt
     axisFormat %d/%m
 
     section 1 Initiation
-    Project idea, A20 NFC check, order tags :a1, 2026-11-30, 5d
+    Project idea, A12 NFC check, order tags :a1, 2026-11-30, 5d
     Organizer interview                     :a2, 2026-12-01, 7d
     Charter + feasibility                   :a3, 2026-12-01, 7d
 
@@ -173,7 +139,7 @@ gantt
 |---|---|---|---|
 | NTAG215 silicone wristbands (test set) | 20 | €1.00 | €20 |
 | NTAG215 stickers/cards (spare, for tampering tests) | 20 | €0.40 | €8 |
-| Samsung Galaxy A20 (test phone) | own device | €0 | €0 |
+| Samsung Galaxy A12 (test phone) | own device | €0 | €0 |
 | Android Studio, GitHub, sideloaded APK | — | €0 | €0 |
 | Printing (signs for the simulation, user guide) | — | — | €5 |
 | **Contingency (≈ 20%)** | — | — | €7 |

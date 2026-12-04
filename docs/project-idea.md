@@ -32,7 +32,7 @@
 | **WHY** | Which problem matters? Why now? | Payments must work even with zero signal; cash makes queues long and causes errors. Small festivals cannot afford professional cashless systems. |
 | **WHO** | Who uses, requests, funds or supports it? | **Users:** cashiers, stand volunteers, festival guests. **Requests/funds:** event organizers. **Supports/affected:** municipality and safety officers, wristband suppliers, sponsors, our teacher. |
 | **WHAT** | What result do we create? What is excluded? | An Android app (Top-up, Pay and Kiosk modes) + prepaid NFC wristbands. **Excluded:** card/online payments, cloud dashboard with live statistics, blocking lost wristbands, iOS app. |
-| **WITHIN WHICH LIMITS** | Constraints | 2 students, ideation by December and development by the end of January, budget under €50, one Android phone with NFC (Samsung Galaxy A20) — our iPhones cannot be used (see feasibility), no real personal data (anonymous wristbands), no real money handled during tests. |
+| **WITHIN WHICH LIMITS** | Constraints | 2 students, ideation by December and development by the end of January, budget under €50, one Android phone with NFC (Samsung Galaxy A12) — our iPhones cannot be used (see feasibility), no real personal data (anonymous wristbands), no real money handled during tests. |
 
 ## 4. Project goal (SMART)
 
@@ -57,7 +57,7 @@
 | **FR-02** | The system shall deduct the confirmed order amount from the wristband balance when the wristband is tapped in Pay mode. | Functional |
 | **FR-03** | The system shall reject a payment when the wristband balance is lower than the order amount, and display the current balance. | Functional |
 | **NFR-01** | Top-up, payment and balance check shall work with the device in airplane mode in 100% of the acceptance tests. | Non-functional (availability) |
-| **NFR-02** | In a test of 50 payments on the Samsung Galaxy A20, at least 95% shall show the confirmation within 2 seconds of the tap. | Non-functional (performance) |
+| **NFR-02** | In a test of 50 payments on the Samsung Galaxy A12, at least 95% shall show the confirmation within 2 seconds of the tap. | Non-functional (performance) |
 
 ## 7. Clarification questions (for the organizer)
 

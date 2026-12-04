@@ -1,6 +1,6 @@
 # Android app — Cashless Offline NFC
 
-Version **1.0** · Java · Android 10+ · test phone: Samsung Galaxy A20 · works **100% offline** (the app does not even ask for the Internet permission).
+Version **1.0** · Java · Android 10+ · test phone: Samsung Galaxy A12 · works **100% offline** (the app does not even ask for the Internet permission).
 
 ## How to open and run it (on a Mac)
 
@@ -9,10 +9,10 @@ Version **1.0** · Java · Android 10+ · test phone: Samsung Galaxy A20 · work
 3. Get the code: on the GitHub page press **Code → Download ZIP** and unzip it (or *File → New → Project from Version Control* in Android Studio with the repository URL).
 4. In Android Studio: **File → Open** → select the **`src`** folder of the repository (not the whole repository) → *Trust project*. Wait for "Gradle sync" to finish. If it proposes to upgrade the Android Gradle Plugin, accept.
 5. **Run the tests (no phone needed):** in the Project panel right-click `app/src/test/java` → *Run 'Tests in java'*. All 45 tests must be green.
-6. **Install on the Samsung A20:**
+6. **Install on the Samsung A12:**
    - Phone: *Settings → About phone → Software information* → tap **Build number** 7 times. Then *Settings → Developer options* → turn on **USB debugging**.
    - Connect the phone to the Mac with a USB-C cable and tap **Allow** on the phone.
-   - In Android Studio choose *Samsung SM-A205…* in the device menu at the top and press the green **Run ▶** button. The app opens on the phone and stays installed.
+   - In Android Studio choose *Samsung SM-A125…* in the device menu at the top and press the green **Run ▶** button. The app opens on the phone and stays installed.
 7. On the phone: *Settings → Connections → NFC and contactless payments* must be **ON**.
 
 > **Only want to see the screens?** *Tools → Device Manager → Create Virtual Device* (e.g. Pixel 8) and press Run: the app opens in a virtual phone on the Mac. The virtual phone has **no NFC**, so you can see the screens and the settings but you cannot tap wristbands.
