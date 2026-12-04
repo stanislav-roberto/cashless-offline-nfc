@@ -41,7 +41,7 @@
     <string name="tap_to_top_up">Top up %1$s: tap the wristband</string>
     <string name="tap_to_refund">Refund: tap the wristband</string>
     <string name="ok_activate">Wristband activated</string>
-    <string name="ok_top_up">Top-up of %1$s done</string>
+    <string name="ok_top_up">Top-up of %1$s done · Balance %2$s</string>
     <string name="ok_refund">Give back %1$s in cash</string>
     <string name="err_already_active">This wristband is already active</string>
     <string name="err_limit">Maximum balance is € 150. Current: %1$s</string>
@@ -56,10 +56,10 @@
     <string name="button_cancel_payment">Cancel last</string>
     <string name="stand_idle">Choose the products, then press Charge</string>
     <string name="tap_to_pay">Charge %1$s: tap the wristband</string>
-    <string name="ok_pay">Paid %1$s</string>
+    <string name="ok_pay">Paid %1$s · Balance %2$s</string>
     <string name="err_insufficient">Insufficient balance: %1$s</string>
     <string name="tap_to_cancel">Give back %1$s: tap the SAME wristband</string>
-    <string name="ok_cancel">Payment of %1$s cancelled</string>
+    <string name="ok_cancel">Payment of %1$s cancelled · Balance %2$s</string>
     <string name="err_nothing_to_cancel">Nothing to cancel: only the last payment of this wristband, within 2 minutes</string>
     <string name="kiosk_title">Check your balance</string>
     <string name="kiosk_hint">Hold your wristband on the back of the phone</string>

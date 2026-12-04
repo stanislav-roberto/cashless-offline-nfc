@@ -68,7 +68,7 @@
         <item name="android:minHeight">44dp</item>
         <item name="android:background">@drawable/bg_header_button</item>
         <item name="android:textColor">@color/text_on_dark</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">22sp</item>
     </style>
 
     <!-- Cards and texts -->

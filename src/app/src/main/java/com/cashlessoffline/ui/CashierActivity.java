@@ -145,7 +145,7 @@ public class CashierActivity extends BaseNfcActivity {
             case ACTIVATE:
                 return getString(R.string.ok_activate);
             case TOP_UP:
-                return getString(R.string.ok_top_up, Money.format(r.amountCents));
+                return getString(R.string.ok_top_up, Money.format(r.amountCents), Money.format(r.balanceCents));
             case REFUND:
                 return getString(R.string.ok_refund, Money.format(r.amountCents));
             default:

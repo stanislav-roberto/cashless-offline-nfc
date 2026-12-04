@@ -34,7 +34,7 @@
     <string name="tap_to_top_up">Ricarica %1$s: avvicina il braccialetto</string>
     <string name="tap_to_refund">Rimborso: avvicina il braccialetto</string>
     <string name="ok_activate">Braccialetto attivato</string>
-    <string name="ok_top_up">Ricarica di %1$s eseguita</string>
+    <string name="ok_top_up">Ricarica di %1$s eseguita · Saldo %2$s</string>
     <string name="ok_refund">Restituisci %1$s in contanti</string>
     <string name="err_already_active">Questo braccialetto è già attivo</string>
     <string name="err_limit">Il saldo massimo è € 150. Attuale: %1$s</string>
@@ -49,10 +49,10 @@
     <string name="button_cancel_payment">Annulla ultimo</string>
     <string name="stand_idle">Scegli i prodotti e premi Addebita</string>
     <string name="tap_to_pay">Addebito %1$s: avvicina il braccialetto</string>
-    <string name="ok_pay">Pagato %1$s</string>
+    <string name="ok_pay">Pagato %1$s · Saldo %2$s</string>
     <string name="err_insufficient">Saldo insufficiente: %1$s</string>
     <string name="tap_to_cancel">Restituisci %1$s: avvicina LO STESSO braccialetto</string>
-    <string name="ok_cancel">Pagamento di %1$s annullato</string>
+    <string name="ok_cancel">Pagamento di %1$s annullato · Saldo %2$s</string>
     <string name="err_nothing_to_cancel">Niente da annullare: solo l\'ultimo pagamento di questo braccialetto, entro 2 minuti</string>
     <string name="kiosk_title">Controlla il tuo saldo</string>
     <string name="kiosk_hint">Appoggia il braccialetto sul retro del telefono</string>

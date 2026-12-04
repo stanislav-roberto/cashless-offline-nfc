@@ -38,6 +38,25 @@
                 android:textStyle="bold"
                 android:visibility="gone" />
 
+            <!-- PIN -->
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/CardTitle" android:text="@string/pin_section" />
+                <EditText
+                    android:id="@+id/pin_input"
+                    style="@style/TextInput"
+                    android:hint="@string/pin_new"
+                    android:inputType="numberPassword" />
+                <EditText
+                    android:id="@+id/pin_confirm_input"
+                    style="@style/TextInput"
+                    android:hint="@string/pin_confirm"
+                    android:inputType="numberPassword" />
+                <TextView
+                    android:id="@+id/pin_change_hint"
+                    style="@style/Hint"
+                    android:text="@string/pin_change_hint" />
+            </LinearLayout>
+
             <!-- Mode -->
             <LinearLayout style="@style/Card">
                 <TextView style="@style/CardTitle" android:text="@string/mode_label" />
@@ -56,22 +75,6 @@
                         android:layout_height="wrap_content" android:minHeight="48dp"
                         android:text="@string/mode_kiosk_long" android:textSize="16sp" />
                 </RadioGroup>
-            </LinearLayout>
-
-            <!-- PIN -->
-            <LinearLayout style="@style/Card">
-                <TextView style="@style/CardTitle" android:text="@string/pin_section" />
-                <EditText
-                    android:id="@+id/pin_input"
-                    style="@style/TextInput"
-                    android:hint="@string/pin_new"
-                    android:inputType="numberPassword" />
-                <EditText
-                    android:id="@+id/pin_confirm_input"
-                    style="@style/TextInput"
-                    android:hint="@string/pin_confirm"
-                    android:inputType="numberPassword" />
-                <TextView style="@style/Hint" android:text="@string/pin_change_hint" />
             </LinearLayout>
 
             <!-- Event passphrase -->
@@ -118,18 +121,6 @@
                 <TextView style="@style/Hint" android:text="@string/feedback_hint" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/button_save"
-                style="@style/Btn.Success"
-                android:layout_marginTop="16dp"
-                android:text="@string/button_save" />
-
-            <Button
-                android:id="@+id/button_log"
-                style="@style/Btn.Primary"
-                android:layout_marginTop="8dp"
-                android:text="@string/button_log" />
-
             <TextView
                 android:id="@+id/device_text"
                 android:layout_width="match_parent"
@@ -140,4 +131,31 @@
                 android:textSize="12sp" />
         </LinearLayout>
     </ScrollView>
+
+    <!-- Always visible: Save (and the log once the PIN exists) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <Button
+            android:id="@+id/button_log"
+            style="@style/Btn.Primary"
+            android:layout_width="0dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/button_log" />
+
+        <Button
+            android:id="@+id/button_save"
+            style="@style/Btn.Success"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="@string/button_save"
+            android:textSize="18sp" />
+    </LinearLayout>
 </LinearLayout>

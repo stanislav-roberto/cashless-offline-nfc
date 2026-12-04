@@ -52,17 +52,40 @@ public final class NtagTagMemory implements TagMemory, Closeable {
         }
         MifareUltralight ultralight = MifareUltralight.get(tag);
         if (ultralight != null) {
-            ultralight.connect();
-            ultralight.setTimeout(TIMEOUT_MS);
+            try {
+                ultralight.connect();
+                ultralight.setTimeout(TIMEOUT_MS);
+            } catch (IOException e) {
+                closeQuietly(ultralight::close);
+                throw e;
+            }
             return new NtagTagMemory(ultralight, null, uid);
         }
         NfcA nfcA = NfcA.get(tag);
         if (nfcA == null) {
             throw new IOException("Not an NFC-A tag");
         }
-        nfcA.connect();
-        nfcA.setTimeout(TIMEOUT_MS);
+        try {
+            nfcA.connect();
+            nfcA.setTimeout(TIMEOUT_MS);
+        } catch (IOException e) {
+            closeQuietly(nfcA::close);
+            throw e;
+        }
         return new NtagTagMemory(null, nfcA, uid);
+    }
+
+    private interface Closer {
+        void close() throws IOException;
+    }
+
+    /** Releases the connection even if the wristband was pulled away during connect. */
+    private static void closeQuietly(Closer closer) {
+        try {
+            closer.close();
+        } catch (IOException ignored) {
+            // nothing to do: the tag is gone
+        }
     }
 
     @Override

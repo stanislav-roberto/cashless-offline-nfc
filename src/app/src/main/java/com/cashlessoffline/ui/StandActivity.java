@@ -224,10 +224,10 @@ public class StandActivity extends BaseNfcActivity {
             case OK:
                 showBalance(r.balanceCents);
                 if (r.operation == Operation.PAY) {
-                    showStatus(getString(R.string.ok_pay, Money.format(r.amountCents)), Tone.OK);
+                    showStatus(getString(R.string.ok_pay, Money.format(r.amountCents), Money.format(r.balanceCents)), Tone.OK);
                     clearOrder();
                 } else if (r.operation == Operation.CANCEL_PAYMENT) {
-                    showStatus(getString(R.string.ok_cancel, Money.format(r.amountCents)), Tone.OK);
+                    showStatus(getString(R.string.ok_cancel, Money.format(r.amountCents), Money.format(r.balanceCents)), Tone.OK);
                 } else {
                     showStatus(getString(R.string.ok_read), Tone.OK);
                 }

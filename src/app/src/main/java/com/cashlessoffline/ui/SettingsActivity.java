@@ -50,6 +50,7 @@ public class SettingsActivity extends Activity {
 
         boolean firstStart = !settings.hasPin();
         title.setText(firstStart ? R.string.setup_title : R.string.settings_title);
+        findViewById(R.id.pin_change_hint).setVisibility(firstStart ? View.GONE : View.VISIBLE);
         deviceText.setText(getString(R.string.footer, getString(R.string.app_version), settings.deviceId()));
         feedbackSwitch.setChecked(settings.feedbackEnabled());
 

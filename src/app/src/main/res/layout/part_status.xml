@@ -6,9 +6,9 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_status"
     android:gravity="center_vertical"
-    android:minHeight="104dp"
+    android:minHeight="88dp"
     android:orientation="horizontal"
-    android:padding="18dp">
+    android:padding="16dp">
 
     <ImageView
         android:id="@+id/status_icon"
