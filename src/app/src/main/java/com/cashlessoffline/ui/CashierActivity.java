@@ -50,7 +50,7 @@ public class CashierActivity extends BaseNfcActivity {
             try {
                 arm(Operation.TOP_UP, Money.parse(amountInput.getText().toString()));
             } catch (IllegalArgumentException e) {
-                showStatus(getString(R.string.invalid_amount), COLOR_ERROR);
+                showStatus(getString(R.string.invalid_amount), Tone.ERROR);
             }
         });
         findViewById(R.id.button_activate).setOnClickListener(v -> arm(Operation.ACTIVATE, 0));
@@ -64,20 +64,26 @@ public class CashierActivity extends BaseNfcActivity {
         showIdle();
     }
 
+    /** Back to "check balance" without changing the message on screen. */
+    private void disarm() {
+        armed = Operation.READ;
+        armedAmount = 0;
+    }
+
     @Override
     protected void showIdle() {
         switch (armed) {
             case ACTIVATE:
-                showStatus(getString(R.string.tap_to_activate), COLOR_WAIT);
+                showStatus(getString(R.string.tap_to_activate), Tone.WAIT);
                 break;
             case TOP_UP:
-                showStatus(getString(R.string.tap_to_top_up, Money.format(armedAmount)), COLOR_WAIT);
+                showStatus(getString(R.string.tap_to_top_up, Money.format(armedAmount)), Tone.WAIT);
                 break;
             case REFUND:
-                showStatus(getString(R.string.tap_to_refund), COLOR_WAIT);
+                showStatus(getString(R.string.tap_to_refund), Tone.WAIT);
                 break;
             default:
-                showStatus(getString(R.string.tap_to_read), COLOR_WAIT);
+                showStatus(getString(R.string.tap_to_read), Tone.WAIT);
                 break;
         }
     }
@@ -107,7 +113,7 @@ public class CashierActivity extends BaseNfcActivity {
         switch (r.status) {
             case OK:
                 showBalance(r.balanceCents);
-                showStatus(successMessage(r), COLOR_OK);
+                showStatus(successMessage(r), Tone.OK);
                 if (r.operation == Operation.TOP_UP) {
                     amountInput.setText("");
                 }
@@ -115,21 +121,21 @@ public class CashierActivity extends BaseNfcActivity {
                 break;
             case ALREADY_ACTIVE:
                 showBalance(r.balanceCents);
-                showStatus(getString(R.string.err_already_active), COLOR_WARN);
+                showStatus(getString(R.string.err_already_active), Tone.WARN);
                 disarm();
                 break;
             case BALANCE_LIMIT:
                 showBalance(r.balanceCents);
-                showStatus(getString(R.string.err_limit, Money.format(r.balanceCents)), COLOR_ERROR);
+                showStatus(getString(R.string.err_limit, Money.format(r.balanceCents)), Tone.ERROR);
                 disarm();
                 break;
             case NOTHING_TO_REFUND:
                 showBalance(0);
-                showStatus(getString(R.string.err_nothing_to_refund), COLOR_WARN);
+                showStatus(getString(R.string.err_nothing_to_refund), Tone.WARN);
                 disarm();
                 break;
             default:
-                showStatus(getString(R.string.tap_again), COLOR_WARN);
+                showStatus(getString(R.string.tap_again), Tone.WARN);
                 break;
         }
     }
@@ -145,11 +151,5 @@ public class CashierActivity extends BaseNfcActivity {
             default:
                 return getString(R.string.ok_read);
         }
-    }
-
-    /** Back to "check balance" without changing the message on screen. */
-    private void disarm() {
-        armed = Operation.READ;
-        armedAmount = 0;
     }
 }

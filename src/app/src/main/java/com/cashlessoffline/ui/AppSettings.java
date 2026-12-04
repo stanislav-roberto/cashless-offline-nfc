@@ -20,6 +20,7 @@ final class AppSettings {
     private static final String KEY_PIN_HASH = "pin_hash";
     private static final String KEY_PASSPHRASE = "passphrase";
     private static final String KEY_PRODUCTS = "products";
+    private static final String KEY_FEEDBACK = "feedback";
 
     private final SharedPreferences prefs;
 
@@ -88,5 +89,14 @@ final class AppSettings {
 
     void setProductsText(String text) {
         prefs.edit().putString(KEY_PRODUCTS, text).apply();
+    }
+
+    /** Sound and vibration after every tap (default: on). */
+    boolean feedbackEnabled() {
+        return prefs.getBoolean(KEY_FEEDBACK, true);
+    }
+
+    void setFeedbackEnabled(boolean enabled) {
+        prefs.edit().putBoolean(KEY_FEEDBACK, enabled).apply();
     }
 }

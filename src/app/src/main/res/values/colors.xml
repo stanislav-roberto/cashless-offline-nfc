@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="brand_primary">#1E3A8A</color>
+    <color name="brand_primary_dark">#172C6B</color>
+    <color name="brand_light">#E6ECFA</color>
+
+    <!-- States of the status card -->
+    <color name="state_wait">#2563EB</color>
+    <color name="state_ok">#15803D</color>
+    <color name="state_warn">#D97706</color>
+    <color name="state_error">#B91C1C</color>
+
+    <!-- Surfaces and text -->
+    <color name="bg">#F2F4F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="divider">#DDE2EA</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#5B6474</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="warning_bg">#FFF4E0</color>
+    <color name="ripple_light">#33FFFFFF</color>
+    <color name="ripple_dark">#1F000000</color>
+</resources>

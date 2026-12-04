@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.RadioGroup;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import com.cashlessoffline.R;
@@ -29,6 +30,7 @@ public class SettingsActivity extends Activity {
     private EditText pinInput;
     private EditText pinConfirmInput;
     private TextView messageText;
+    private Switch feedbackSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,12 +44,14 @@ public class SettingsActivity extends Activity {
         pinInput = findViewById(R.id.pin_input);
         pinConfirmInput = findViewById(R.id.pin_confirm_input);
         messageText = findViewById(R.id.settings_message);
+        feedbackSwitch = findViewById(R.id.feedback_switch);
         TextView title = findViewById(R.id.settings_title);
         TextView deviceText = findViewById(R.id.device_text);
 
         boolean firstStart = !settings.hasPin();
         title.setText(firstStart ? R.string.setup_title : R.string.settings_title);
-        deviceText.setText(getString(R.string.device_id, settings.deviceId()));
+        deviceText.setText(getString(R.string.footer, getString(R.string.app_version), settings.deviceId()));
+        feedbackSwitch.setChecked(settings.feedbackEnabled());
 
         switch (settings.mode()) {
             case STAND:
@@ -96,6 +100,7 @@ public class SettingsActivity extends Activity {
         }
         settings.setPassphrase(passphrase);
         settings.setProductsText(productsInput.getText().toString());
+        settings.setFeedbackEnabled(feedbackSwitch.isChecked());
         settings.setMode(selectedMode());
 
         // open the screen of the chosen mode and close everything else

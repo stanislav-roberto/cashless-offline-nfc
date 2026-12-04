@@ -1,6 +1,7 @@
 package com.cashlessoffline.ui;
 
 import android.os.Bundle;
+import android.view.View;
 
 import com.cashlessoffline.R;
 import com.cashlessoffline.core.AppMode;
@@ -11,10 +12,13 @@ import com.cashlessoffline.nfc.NtagTagMemory;
  * KIOSK mode (self-service balance check, FR-05): the guest taps the wristband
  * and sees the balance. It only READS: nothing is ever written on the wristband.
  * After a few seconds the screen goes back to the waiting message.
+ * The Back button is disabled, so guests cannot leave the app (use ⚙ + PIN).
  */
 public class KioskActivity extends BaseNfcActivity {
 
     private static final long RESET_AFTER_MILLIS = 8000;
+
+    private View statusCard;
 
     private final Runnable resetScreen = () -> {
         showBalance(-1);
@@ -36,11 +40,12 @@ public class KioskActivity extends BaseNfcActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_kiosk);
         initCommonViews();
+        statusCard = findViewById(R.id.status_card);
     }
 
     @Override
     protected void showIdle() {
-        showStatus(getString(R.string.kiosk_prompt), COLOR_WAIT);
+        showStatus(getString(R.string.kiosk_prompt), Tone.WAIT);
     }
 
     @Override
@@ -52,15 +57,22 @@ public class KioskActivity extends BaseNfcActivity {
     protected void showResult(Result r) {
         if (!showCommonResult(r)) {
             showBalance(r.balanceCents);
-            showStatus(getString(R.string.kiosk_your_balance), COLOR_OK);
+            showStatus(getString(R.string.ok_read), Tone.OK);
         }
-        findViewById(R.id.status_text).removeCallbacks(resetScreen);
-        findViewById(R.id.status_text).postDelayed(resetScreen, RESET_AFTER_MILLIS);
+        statusCard.removeCallbacks(resetScreen);
+        statusCard.postDelayed(resetScreen, RESET_AFTER_MILLIS);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        findViewById(R.id.status_text).removeCallbacks(resetScreen);
+        statusCard.removeCallbacks(resetScreen);
+    }
+
+    /** Guests must not leave the kiosk: the organizer uses ⚙ + PIN. */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        // intentionally empty
     }
 }

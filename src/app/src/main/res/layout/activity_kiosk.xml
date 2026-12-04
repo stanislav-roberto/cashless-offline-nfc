@@ -2,20 +2,67 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <TextView
+    <include layout="@layout/part_header" />
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:gravity="center"
-        android:text="@string/kiosk_title"
-        android:textSize="30sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <include layout="@layout/status_block" />
+        <include layout="@layout/part_demo_banner" />
 
-    <include layout="@layout/footer_bar" />
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_contactless"
+            android:tint="@color/brand_primary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/kiosk_title"
+            android:textColor="@color/text_primary"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Hint"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="@string/kiosk_hint"
+            android:textSize="16sp" />
+
+        <include layout="@layout/part_status" />
+
+        <LinearLayout
+            style="@style/Card"
+            android:gravity="center_horizontal">
+
+            <TextView
+                style="@style/CardTitle"
+                android:gravity="center"
+                android:text="@string/kiosk_your_balance" />
+
+            <TextView
+                android:id="@+id/balance_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/balance_unknown"
+                android:textColor="@color/text_primary"
+                android:textSize="64sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <include layout="@layout/part_footer" />
+    </LinearLayout>
 </LinearLayout>

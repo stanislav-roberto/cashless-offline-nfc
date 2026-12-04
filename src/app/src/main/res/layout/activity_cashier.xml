@@ -1,69 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <include layout="@layout/part_header" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <include layout="@layout/status_block" />
-
-        <EditText
-            android:id="@+id/amount_input"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:hint="@string/amount_hint"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            android:textSize="28sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
 
-            <Button android:id="@+id/button_5" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 5" />
-            <Button android:id="@+id/button_10" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 10" />
-            <Button android:id="@+id/button_20" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 20" />
-            <Button android:id="@+id/button_50" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:text="€ 50" />
+            <include layout="@layout/part_demo_banner" />
+            <include layout="@layout/part_status" />
+            <include layout="@layout/part_balance" />
+
+            <!-- Top-up -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="@string/topup_label" />
+
+                <EditText
+                    android:id="@+id/amount_input"
+                    style="@style/AmountInput"
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/amount_hint" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button android:id="@+id/button_5" style="@style/Btn.Chip"
+                        android:text="@string/chip_5" />
+                    <Button android:id="@+id/button_10" style="@style/Btn.Chip"
+                        android:layout_marginStart="6dp" android:text="@string/chip_10" />
+                    <Button android:id="@+id/button_20" style="@style/Btn.Chip"
+                        android:layout_marginStart="6dp" android:text="@string/chip_20" />
+                    <Button android:id="@+id/button_50" style="@style/Btn.Chip"
+                        android:layout_marginStart="6dp" android:text="@string/chip_50" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/button_top_up"
+                    style="@style/Btn.Success"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/button_top_up" />
+            </LinearLayout>
+
+            <!-- Other operations -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="@string/other_operations" />
+
+                <Button
+                    android:id="@+id/button_activate"
+                    style="@style/Btn.Primary"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/button_activate" />
+
+                <Button
+                    android:id="@+id/button_refund"
+                    style="@style/Btn.Danger"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/button_refund" />
+
+                <Button
+                    android:id="@+id/button_check"
+                    style="@style/Btn"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/button_check" />
+            </LinearLayout>
+
+            <include layout="@layout/part_footer" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/button_top_up"
-            android:layout_width="match_parent"
-            android:layout_height="72dp"
-            android:layout_marginTop="8dp"
-            android:text="@string/button_top_up"
-            android:textSize="20sp" />
-
-        <Button
-            android:id="@+id/button_activate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/button_activate" />
-
-        <Button
-            android:id="@+id/button_refund"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/button_refund" />
-
-        <Button
-            android:id="@+id/button_check"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/button_check" />
-
-        <include layout="@layout/footer_bar" />
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

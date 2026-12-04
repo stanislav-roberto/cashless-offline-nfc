@@ -1,74 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <include layout="@layout/part_header" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <include layout="@layout/status_block" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/products_label"
-            android:textStyle="bold" />
-
-        <!-- filled by StandActivity with one button per product -->
-        <LinearLayout
-            android:id="@+id/products_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-        <EditText
-            android:id="@+id/amount_input"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:hint="@string/order_hint"
-            android:importantForAutofill="no"
-            android:inputType="numberDecimal"
-            android:textSize="28sp" />
-
-        <Button
-            android:id="@+id/button_pay"
-            android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:text="@string/button_pay"
-            android:textSize="22sp" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <include layout="@layout/part_demo_banner" />
+            <include layout="@layout/part_status" />
+
+            <!-- Products: filled by StandActivity, two per row -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="@string/products_label" />
+
+                <LinearLayout
+                    android:id="@+id/products_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/products_empty"
+                    style="@style/Hint"
+                    android:text="@string/products_empty"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Order summary -->
+            <LinearLayout style="@style/Card">
+
+                <TextView style="@style/CardTitle" android:text="@string/order_label" />
+
+                <TextView
+                    android:id="@+id/order_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/order_empty"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/Hint"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/order_total_label" />
+
+                <EditText
+                    android:id="@+id/amount_input"
+                    style="@style/AmountInput"
+                    android:layout_marginTop="4dp"
+                    android:hint="@string/order_hint" />
+
+                <Button
+                    android:id="@+id/button_pay"
+                    style="@style/Btn.Success"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/button_pay" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/button_clear"
+                        style="@style/Btn"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/button_clear" />
+
+                    <Button
+                        android:id="@+id/button_cancel_payment"
+                        style="@style/Btn.Danger"
+                        android:layout_width="0dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/button_cancel_payment" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <include layout="@layout/part_balance" />
 
             <Button
-                android:id="@+id/button_clear"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/button_clear" />
+                android:id="@+id/button_check"
+                style="@style/Btn"
+                android:layout_marginTop="@dimen/gap"
+                android:text="@string/button_check" />
 
-            <Button
-                android:id="@+id/button_cancel_payment"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/button_cancel_payment" />
+            <include layout="@layout/part_footer" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/button_check"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/button_check" />
-
-        <include layout="@layout/footer_bar" />
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

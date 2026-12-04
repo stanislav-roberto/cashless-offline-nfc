@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/demo_banner"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/gap"
+    android:background="@drawable/bg_warning"
+    android:padding="10dp"
+    android:text="@string/demo_banner"
+    android:textColor="@color/text_primary"
+    android:textSize="13sp"
+    android:visibility="gone" />

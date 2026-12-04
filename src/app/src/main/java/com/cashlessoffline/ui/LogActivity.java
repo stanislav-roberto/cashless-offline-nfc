@@ -34,6 +34,8 @@ public class LogActivity extends Activity {
     private TransactionLog log;
     private AppSettings settings;
     private TextView summaryText;
+    private TextView cashExpectedText;
+    private TextView netSalesText;
     private TextView entriesText;
     private TextView messageText;
 
@@ -44,6 +46,8 @@ public class LogActivity extends Activity {
         log = Services.log(this);
         settings = AppSettings.of(this);
         summaryText = findViewById(R.id.summary_text);
+        cashExpectedText = findViewById(R.id.cash_expected_text);
+        netSalesText = findViewById(R.id.net_sales_text);
         entriesText = findViewById(R.id.entries_text);
         messageText = findViewById(R.id.log_message);
 
@@ -59,14 +63,14 @@ public class LogActivity extends Activity {
     private void refresh() {
         try {
             Summary s = log.summary();
+            cashExpectedText.setText(Money.format(s.cashExpectedCents()));
+            netSalesText.setText(Money.format(s.netSalesCents()));
             summaryText.setText(getString(R.string.summary_format,
                     s.topUps, Money.format(s.topUpCents),
                     s.payments, Money.format(s.paymentCents),
                     s.cancels, Money.format(s.cancelCents),
                     s.refunds, Money.format(s.refundCents),
-                    s.activations,
-                    Money.format(s.cashExpectedCents()),
-                    Money.format(s.netSalesCents())));
+                    s.activations));
 
             List<Entry> entries = log.readAll();
             if (entries.isEmpty()) {
@@ -134,8 +138,10 @@ public class LogActivity extends Activity {
             // the BOM makes Excel read accents (e.g. "Caffè") correctly
             out.write("﻿".getBytes(StandardCharsets.UTF_8));
             out.write(log.toCsv().getBytes(StandardCharsets.UTF_8));
+            messageText.setTextColor(getColor(R.color.state_ok));
             messageText.setText(R.string.exported);
         } catch (IOException e) {
+            messageText.setTextColor(getColor(R.color.state_error));
             messageText.setText(R.string.export_failed);
         }
     }
@@ -144,6 +150,7 @@ public class LogActivity extends Activity {
         try {
             log.clear();
         } catch (IOException e) {
+            messageText.setTextColor(getColor(R.color.state_error));
             messageText.setText(R.string.log_read_error);
         }
         refresh();
