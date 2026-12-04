@@ -1,6 +1,6 @@
 # Android app — Cashless Offline NFC
 
-Version **1.0** · Java · Android 10+ · test phone: Samsung Galaxy A12 · works **100% offline** (the app does not even ask for the Internet permission).
+Version **1.1** · Java · Android 10+ · test phone: Samsung Galaxy A12 · works **100% offline** (the app does not even ask for the Internet permission).
 
 ## How to open and run it (on a Mac)
 
@@ -17,13 +17,17 @@ Version **1.0** · Java · Android 10+ · test phone: Samsung Galaxy A12 · work
 
 > **Only want to see the screens?** *Tools → Device Manager → Create Virtual Device* (e.g. Pixel 8) and press Run: the app opens in a virtual phone on the Mac. The virtual phone has **no NFC**, so you can see the screens and the settings but you cannot tap wristbands.
 
+## What changed in 1.1
+
+New interface (brand colours, cards, big buttons, app icon) · status card with icon, always visible · Stand: product grid + order summary · sound and vibration after every tap · screen kept on · demo-passphrase banner · Kiosk Back button disabled · "Unsupported card" message for bank/health cards · settings with sticky Save bar.
+
 ## What the app does
 
 | Screen | Who | Main actions |
 |---|---|---|
 | **Cashier** | entrance | activate new wristband · top up (quick buttons € 5/10/20/50) · refund remaining credit · check balance |
 | **Stand** | food/drink stands | product buttons build the order · Charge · cancel last payment (2 min) · check balance |
-| **Kiosk** | guests | tap → balance (read only), screen resets after 8 s |
+| **Kiosk** | guests | tap → balance (read only), screen resets after 8 s, Back button disabled |
 | **Settings** (PIN) | organizer | mode of the device · event passphrase · products · PIN · transaction log |
 | **Transaction log** | organizer | totals (cash expected, net sales) · last 100 operations · export CSV · delete |
 
@@ -70,4 +74,4 @@ The current record is the valid slot with the higher counter; each write goes in
 - The **demo passphrase is public** (it is in this repository). For a real event the organizer must set a new one on every device (Settings shows a warning while the demo one is in use).
 - The NTAG write password (PWD_AUTH) is not used: security relies on the signature.
 - A saved copy of old wristband data could be restored by an expert attacker (see `docs/feasibility.md` §3.2, residual risk); the logs make it detectable after the event.
-- In Kiosk mode a guest could leave the app with the Back button: use Android **App pinning** (search *Pin windows* in the phone Settings).
+- In Kiosk mode the Back button is disabled, but the Home button still works: use Android **App pinning** (search *Pin windows* in the phone Settings).

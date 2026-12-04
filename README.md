@@ -53,5 +53,5 @@ cashless-offline-nfc/
 | Initiation (idea, charter, feasibility) | 🟡 In progress — December |
 | Requirements (SRS) | 🟡 SRS v1.0 written — organizer interview and teacher review to do |
 | Planning (WBS, Gantt) | ✅ WBS v1.0, Gantt v0.2 |
-| Design & build | ✅ App v1.0: Cashier, Stand, Kiosk, Settings with PIN, transaction log (45 unit tests pass) |
+| Design & build | ✅ App v1.1 (final interface): Cashier, Stand, Kiosk, Settings with PIN, transaction log — 45 unit tests pass, installed on the Samsung A12 |
 | Test & delivery | 🟡 Unit tests done · tests on the phone with wristbands to do · user guide written |
