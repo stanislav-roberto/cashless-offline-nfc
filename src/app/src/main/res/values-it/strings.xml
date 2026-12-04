@@ -23,6 +23,7 @@
     <string name="err_invalid">Braccialetto non valido (non attivato, modificato o di un altro evento)</string>
     <string name="err_amount">Importo non consentito (ricarica da € 1 a € 100)</string>
     <string name="err_interrupted">Braccialetto allontanato! Riavvicina LO STESSO braccialetto</string>
+    <string name="err_unsupported">Carta non supportata: usa un braccialetto NTAG</string>
     <string name="err_log">Fatto sul braccialetto, ma NON salvato nel registro!</string>
     <string name="button_top_up">Ricarica</string>
     <string name="button_activate">Attiva nuovo braccialetto</string>

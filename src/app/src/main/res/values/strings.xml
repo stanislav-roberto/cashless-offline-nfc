@@ -23,6 +23,7 @@
     <string name="err_invalid">Invalid wristband (not activated, modified or from another event)</string>
     <string name="err_amount">Amount not allowed (top-up from € 1 to € 100)</string>
     <string name="err_interrupted">Wristband moved away! Tap the SAME wristband again</string>
+    <string name="err_unsupported">Unsupported card: use an NTAG wristband</string>
     <string name="err_log">Done on the wristband, but NOT saved in the log!</string>
     <string name="button_top_up">Top up</string>
     <string name="button_activate">Activate new wristband</string>

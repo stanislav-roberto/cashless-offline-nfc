@@ -15,6 +15,7 @@ import com.cashlessoffline.core.TransactionLog;
 import com.cashlessoffline.core.WristbandService;
 import com.cashlessoffline.core.WristbandService.Result;
 import com.cashlessoffline.nfc.NtagTagMemory;
+import com.cashlessoffline.nfc.UnsupportedTagException;
 
 import java.io.IOException;
 
@@ -113,9 +114,13 @@ abstract class BaseNfcActivity extends Activity implements NfcAdapter.ReaderCall
     public final void onTagDiscovered(Tag tag) {
         Result result;
         String wristbandId = null;
+        boolean unsupported = false;
         try (NtagTagMemory memory = NtagTagMemory.open(tag)) {
             wristbandId = PinHasher.toHex(memory.uid());
             result = handleTag(memory);
+        } catch (UnsupportedTagException e) {
+            result = null; // not a wristband (bank card, health card...): nothing read or written
+            unsupported = true;
         } catch (IOException e) {
             result = null; // could not even connect: nothing was written
         }
@@ -130,8 +135,12 @@ abstract class BaseNfcActivity extends Activity implements NfcAdapter.ReaderCall
         }
         Result shown = result;
         boolean showLogError = logFailed;
+        boolean showUnsupported = unsupported;
         runOnUiThread(() -> {
-            if (shown == null) {
+            if (showUnsupported) {
+                showBalance(-1);
+                showStatus(getString(R.string.err_unsupported), COLOR_ERROR);
+            } else if (shown == null) {
                 showStatus(getString(R.string.tap_again), COLOR_WARN);
             } else {
                 showResult(shown);

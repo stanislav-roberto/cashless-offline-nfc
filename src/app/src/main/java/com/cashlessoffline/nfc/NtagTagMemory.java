@@ -33,9 +33,23 @@ public final class NtagTagMemory implements TagMemory, Closeable {
         this.uid = uid;
     }
 
-    /** Connects to the tag that was just tapped. */
+    /**
+     * Connects to the tag that was just tapped.
+     *
+     * @throws UnsupportedTagException if it is not an NTAG / Ultralight chip
+     *         (bank cards, health cards, MIFARE Classic badges...)
+     */
     public static NtagTagMemory open(Tag tag) throws IOException {
         byte[] uid = tag.getId();
+        NfcA check = NfcA.get(tag);
+        if (check == null) {
+            throw new UnsupportedTagException("Not an NFC-A tag");
+        }
+        // NTAG and MIFARE Ultralight always answer with SAK = 0x00.
+        // Bank/health cards (ISO 14443-4) and MIFARE Classic use other values.
+        if (check.getSak() != 0x00) {
+            throw new UnsupportedTagException("Unsupported chip, SAK=" + check.getSak());
+        }
         MifareUltralight ultralight = MifareUltralight.get(tag);
         if (ultralight != null) {
             ultralight.connect();
